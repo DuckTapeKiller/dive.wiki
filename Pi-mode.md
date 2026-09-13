@@ -52,6 +52,8 @@ When pi needs a decision, such as a permission, a choice from a list or some tex
 
 If you don't answer in time, Dive applies TIMEOUT DEFAULT ACTION and shows a countdown in the dialog. By default it denies the request after 45 seconds. Set PERMISSION DECISION TIMEOUT to 0 to make Dive wait for you.
 
+These two settings also decide what happens to unanswered permission prompts for Dive's own tools in the other modes. If you set TIMEOUT DEFAULT ACTION to Allow, an unanswered request is allowed there too.
+
 ## Tools, skills and extensions in Pi mode
 
 Dive's TOOLS and SKILLS tabs don't apply in Pi mode and are hidden. Everything comes from pi:

@@ -25,7 +25,7 @@ Two examples. `wikipedia` is a tool: the model calls it with `{"query": "Nijinsk
 | Custom tools | A shell command or a piece of JavaScript you type into Settings | `~/dive/custom_skills-<mode>.json` | TOOLS > MANAGE CUSTOM TOOLS |
 | MCP tools | Tools offered by a Model Context Protocol server that Dive starts for you | The server list is kept per mode in the window's local storage and sent to [`mcp.js`](https://github.com/DuckTapeKiller/dive/blob/main/mcp.js) | TOOLS > MCP SERVERS |
 
-Native and external tools each have an on/off switch per mode, saved in `~/dive/skills_config-<mode>.json`. Custom tools belong to the mode you create them in. MCP servers are also set up per mode, and their tools reach the model under names of the form `mcp__<server>__<tool>`.
+External tools and the native tools listed in Settings each have an on/off switch per mode, saved in `~/dive/skills_config-<mode>.json`. In 5.0.8 the list leaves out the two browser tools, which keep their defaults: `browse_read` on, `browse_act` off. Custom tools belong to the mode you create them in. MCP servers are also set up per mode, and their tools reach the model under names of the form `mcp__<server>__<tool>`.
 
 ### How the tools reach the model
 
@@ -50,7 +50,7 @@ Dive picks the block out of the reply, runs the tool, and removes the markup bef
 `executeToolCallWithConfirmation()` in `routes/chat.js` handles every call, in this order:
 
 1. If the call names a native tool that is switched off for the mode, the model gets an error listing the tools it can use instead.
-2. Some tools ask for your permission first: `shell_command`, `run_code`, `run_python`, `macos_control`, `browse_act`, every custom shell tool, and every external tool that sets `requiresConfirmation`. Dive shows a dialog and records the request and your answer in `~/dive/security-events.jsonl`. If you say no, or the dialog runs out of time, the tool doesn't run and the model is told why.
+2. Some tools ask for your permission first: `shell_command`, `run_code`, `run_python`, `macos_control`, `browse_act`, every custom shell tool, and every external tool that sets `requiresConfirmation`. Dive shows a dialog and records the request and your answer in `~/dive/security-events.jsonl`. If you say no, the tool doesn't run and the model is told why. If nobody answers, the timeout settings on Pi mode's MAIN tab decide; by default the request is denied after 45 seconds.
 3. Names that start with `mcp__` go to the MCP client.
 4. Everything else goes to `executeSkill()` in `skills.js`, which looks for a native tool first, then `activate_skill`, then an external tool, then a custom tool.
 

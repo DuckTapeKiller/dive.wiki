@@ -35,7 +35,7 @@ What time is it in Tokyo right now?
 
 The model calls the `time_and_date` tool and answers from the result. `/calc 12 * 44` runs a tool directly.
 
-Most native tools start switched on. `shell_command`, `macos_control`, `browse_act` and `propose_plugin` start switched off; turn them on in Settings > TOOLS. Tools that run code or act on a web page ask for your permission every time.
+Most native tools start switched on. `shell_command`, `macos_control` and `propose_plugin` start switched off; turn them on in Settings > TOOLS. `browse_act` also starts off, but in 5.0.8 Settings has no switch for it or for `browse_read`. Tools that run code or act on a web page ask for your permission every time.
 
 Type `/skill:name` and your text to use a skill from `~/dive/skills` or `~/.agents/skills`. See [Create a skill](Create-a-skill).
 
